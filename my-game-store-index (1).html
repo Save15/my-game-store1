@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="My Game Store - Discover independent PC games.">
+<title>My Game Store | PC Gaming</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090b12;color:#f5f5fa;font-family:Arial,sans-serif}
+header{background:#10131d;border-bottom:1px solid #292e40;padding:20px 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}.logo span{color:#9b72ff}
+nav{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:#c5c9d8;text-decoration:none;font-size:14px;cursor:pointer}
+nav a:hover{color:#a98aff}
+button{border:0;border-radius:7px;padding:12px 19px;background:#8758ef;color:white;font-weight:bold;cursor:pointer}
+button:hover{background:#a17bff}
+.container{width:90%;max-width:1200px;margin:auto}
+.hero{margin-top:35px;min-height:390px;border-radius:15px;padding:55px;display:flex;align-items:center;background:radial-gradient(circle at 80% 30%,#6942a9,transparent 35%),linear-gradient(120deg,#171d36,#10121d 65%,#272047)}
+.hero-content{max-width:620px}.hero small{color:#b99aff;letter-spacing:3px;font-weight:bold}
+.hero h1{font-size:clamp(38px,6vw,65px);margin:20px 0;line-height:1.05}.hero h1 span{color:#a98aff}
+.hero p{color:#b8bfd0;line-height:1.8;margin-bottom:25px}
+.section{padding:55px 0}.section h2{font-size:30px;margin-bottom:25px}
+.games{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.game{background:#151925;border:1px solid #292e40;border-radius:12px;overflow:hidden;transition:transform .2s}
+.game:hover{transform:translateY(-5px)}
+.cover{height:190px;padding:20px;display:flex;align-items:end;background:linear-gradient(135deg,#243c62,#151321)}
+.cover.red{background:linear-gradient(135deg,#773b42,#20121d)}
+.cover.green{background:linear-gradient(135deg,#246c5c,#111b28)}
+.cover.purple{background:linear-gradient(135deg,#6942a9,#17132b)}
+.cover h3{font-size:25px;text-shadow:0 2px 8px black}
+.game-info{padding:20px}.genre{color:#b69aff;font-size:12px;text-transform:uppercase}
+.game-info p{color:#aab2c4;line-height:1.6;font-size:14px;margin:12px 0}
+.price{font-weight:bold;margin-bottom:15px}
+.page{display:none;min-height:65vh;padding:55px 0}.page.active{display:block}
+.page h1{font-size:38px;margin-bottom:15px}
+.description{color:#aab2c4;line-height:1.7;margin-bottom:25px}
+.panel{background:#151925;border:1px solid #292e40;border-radius:12px;padding:25px;max-width:650px;margin-top:25px}
+.notice{background:#202a40;border:1px solid #394968;padding:16px;border-radius:8px;color:#d1ddf2;line-height:1.6;margin-top:15px}
+footer{border-top:1px solid #292e40;padding:30px 5%;color:#8992a6;font-size:13px;text-align:center}
+@media(max-width:750px){header{justify-content:center}nav{justify-content:center}.hero{padding:35px 25px;min-height:320px}.games{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">MY<span>GAME</span>STORE</div>
+  <nav>
+    <a onclick="showPage('home')">Home</a>
+    <a onclick="showPage('store')">Store</a>
+    <a onclick="showPage('library')">My Library</a>
+    <a onclick="showPage('redeem')">Redeem Code</a>
+  </nav>
+</header>
+<main class="container">
+<section id="home" class="page active">
+  <div class="hero"><div class="hero-content">
+    <small>WELCOME TO MY GAME STORE</small>
+    <h1>Discover Your<br><span>Next Adventure.</span></h1>
+    <p>Explore original gaming worlds, unforgettable characters and independent PC games. Your next adventure starts here.</p>
+    <button onclick="showPage('store')">EXPLORE GAMES</button>
+  </div></div>
+  <div class="section"><h2>Featured Games</h2><div class="games" id="featured"></div></div>
+</section>
+<section id="store" class="page">
+  <div class="section"><h1>Game Store</h1><p class="description">Discover original Windows PC games.</p><div class="games" id="catalogue"></div></div>
+</section>
+<section id="details" class="page">
+  <button onclick="showPage('store')">← Back to Store</button>
+  <div id="gameDetails" class="section"></div>
+</section>
+<section id="library" class="page">
+  <h1>My Library</h1><p class="description">Your purchased games will be collected here.</p>
+  <div class="panel"><h3>Your Game Collection</h3><div class="notice">Customer accounts and purchase history are not active yet. We will connect your secure player accounts before launch.</div></div>
+</section>
+<section id="redeem" class="page">
+  <h1>Redeem Your Game</h1><p class="description">Enter your unique purchase code to claim a game.</p>
+  <div class="panel"><h3>Game Redemption</h3><div class="notice">Code redemption is coming soon. Real codes will be securely validated after payment processing is connected.</div></div>
+</section>
+</main>
+<footer>© <span id="year"></span> My Game Store. All Rights Reserved.<br><br>Independent Games · Windows PC</footer>
+<script>
+const games=[
+{id:"sins",name:"Sins of the Past",genre:"Psychological Horror",description:"Explore a haunting world where every discovery brings buried memories closer to the surface.",color:"purple"},
+{id:"street",name:"Street Syndicates",genre:"Open World Action",description:"Build your reputation, navigate dangerous streets and create your own place in the city.",color:"red"},
+{id:"zinx",name:"zinXzero",genre:"Fighting",description:"Enter a dimensional battle between warriors, powerful rivals and unforgettable fighters.",color:"green"}
+];
+function createCard(game){return `<article class="game"><div class="cover ${game.color}"><h3>${game.name}</h3></div><div class="game-info"><span class="genre">${game.genre}</span><p>${game.description}</p><div class="price">Coming Soon</div><button onclick="openGame('${game.id}')">VIEW GAME</button></div></article>`}
+function loadGames(){const cards=games.map(createCard).join("");document.getElementById("featured").innerHTML=cards;document.getElementById("catalogue").innerHTML=cards}
+function showPage(pageId){document.querySelectorAll(".page").forEach(page=>page.classList.remove("active"));document.getElementById(pageId).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
+function openGame(gameId){const game=games.find(item=>item.id===gameId);if(!game)return;document.getElementById("gameDetails").innerHTML=`<span class="genre">${game.genre}</span><h1>${game.name}</h1><p class="description">${game.description}</p><div class="panel"><h3>Windows PC Edition</h3><br><p>Price: Coming Soon</p><br><p>Digital Delivery</p><p>Personal Game Library</p><p>Unique Download Code</p><div class="notice">Purchasing will become available after secure payments, customer accounts and private downloads are configured.</div></div>`;showPage("details")}
+document.getElementById("year").textContent=new Date().getFullYear();loadGames();
+</script>
+</body>
+</html>
